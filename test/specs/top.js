@@ -583,7 +583,7 @@ async function langLinksExist(theme) {
     }
     else {
         await expect(topPage.langLinkTextIntranet).toHaveText(expect.stringContaining('Français'));
-        await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('lang-no-search'));
+        await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('lang-no-search'));
         const langLink = await topPage.langLinkIntranet;
         await langLink.click();
     }
@@ -599,7 +599,7 @@ async function langLinksExist_FR(theme) {
     }
     else {
         await expect(topPage.langLinkTextIntranet).toHaveText(expect.stringContaining('English'));
-        await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('lang-no-search'));
+        await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('lang-no-search'));
         const langLink = await topPage.langLinkIntranet;
         await langLink.click();
     }
@@ -631,8 +631,8 @@ async function gcToolsLinks(theme) {
     await expect(topPage.gcToolsModalLink4).toHaveText(expect.stringContaining('directory'));
     await expect(topPage.gcToolsModalLink5).toHaveText(expect.stringContaining('collab'));
     await expect(topPage.gcToolsModalLink6).toHaveText(expect.stringContaining('intranet'));    
-    await expect(topPage.gcToolsSection).toHaveElementClass(expect.stringContaining('col-lg-2 col-md-offset-3 col-md-1 hidden-sm hidden-xs text-right'));
-    await expect(topPage.wbLang).not.toHaveElementClass(expect.stringContaining('lang-with-search'));
+    await expect(topPage.gcToolsSection).toHaveAttribute('class', expect.stringContaining('col-lg-2 col-md-offset-3 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.wbLang).not.toHaveAttribute('class', expect.stringContaining('lang-with-search'));
 }
 
 async function gcToolsLinks_FR(theme) {
@@ -648,8 +648,8 @@ async function gcToolsLinks_FR(theme) {
     await expect(topPage.gcToolsModalLink4).toHaveText(expect.stringContaining('annuaire'));
     await expect(topPage.gcToolsModalLink5).toHaveText(expect.stringContaining('collab'));
     await expect(topPage.gcToolsModalLink6).toHaveText(expect.stringContaining('intranet'));    
-    await expect(topPage.gcToolsSection).toHaveElementClass(expect.stringContaining('col-lg-2 col-md-offset-3 col-md-1 hidden-sm hidden-xs text-right'));
-    await expect(topPage.wbLang).not.toHaveElementClass(expect.stringContaining('lang-with-search'));
+    await expect(topPage.gcToolsSection).toHaveAttribute('class', expect.stringContaining('col-lg-2 col-md-offset-3 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.wbLang).not.toHaveAttribute('class', expect.stringContaining('lang-with-search'));
 }
 
 async function searchDoesNotExist(theme, lang) {
@@ -754,17 +754,17 @@ async function customSearchDefaultValues(theme, lang) {
 
 async function sectionClass(theme, lang) {
     await topPage.open(theme, lang, 'customSearchDefault');
-    await expect(topPage.sectionClass).toHaveElementClass(expect.stringContaining('col-lg-2 col-md-3 col-sm-9 col-xs-8'));
+    await expect(topPage.sectionClass).toHaveAttribute('class', expect.stringContaining('col-lg-2 col-md-3 col-sm-9 col-xs-8'));
 }
 
 async function sectionClassNoTitle(theme, lang) {
     await topPage.open(theme, lang);
-    await expect(topPage.sectionClass).toHaveElementClass(expect.stringContaining('col-lg-6 col-md-6 col-sm-9 col-xs-8'));
+    await expect(topPage.sectionClass).toHaveAttribute('class', expect.stringContaining('col-lg-6 col-md-6 col-sm-9 col-xs-8'));
 }
 
 async function gcToolsSectionClass(theme, lang) {
     await topPage.open(theme, lang, 'nomenu');
-    await expect(topPage.gcToolsSection).toHaveElementClass(expect.stringContaining('col-lg-6 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.gcToolsSection).toHaveAttribute('class', expect.stringContaining('col-lg-6 col-md-1 hidden-sm hidden-xs text-right'));
 }
 
 async function wbGCTools(theme, lang) {
@@ -774,13 +774,13 @@ async function wbGCTools(theme, lang) {
 
 async function langSearchClass(theme, lang) {
     await topPage.open(theme, lang, 'nomenu');
-    await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('lang-with-search'));
-    await expect(topPage.wbLang).not.toHaveElementClass(expect.stringContaining('mrgn-bttm-md'));
+    await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('lang-with-search'));
+    await expect(topPage.wbLang).not.toHaveAttribute('class', expect.stringContaining('mrgn-bttm-md'));
 }
 
 async function langSearchClass(theme, lang) {
     await topPage.open(theme, lang, 'wblng');
-    await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('mrgn-bttm-md col-md-offset-1 col-lg-offset-2 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('mrgn-bttm-md col-md-offset-1 col-lg-offset-2 col-md-1 hidden-sm hidden-xs text-right'));
 }
 
 async function searchExistsIntranet(theme, lang) {
@@ -803,7 +803,7 @@ async function subThemeESDCPreConfigured(theme, lang) {
     await topPage.open(theme, lang, 'esdcPreConfigured');
     await expect(topPage.intranetTitle).toHaveText(expect.stringContaining('Intranet'));
     await expect(topPage.searchAction).toHaveAttribute('action', expect.stringContaining('https://esdc.prv/cgi-bin/rhdcc-hrsdc/recherche-search.aspx'));
-    await expect(topPage.wbLang).not.toHaveElementClass(expect.stringContaining('lang-with-search'));
+    await expect(topPage.wbLang).not.toHaveAttribute('class', expect.stringContaining('lang-with-search'));
     await expect(topPage.gcToolsLink).toExist();
     if (lang == 'en') {
         await expect(topPage.intranetText).toHaveText(expect.stringContaining('ESDC/SC'));

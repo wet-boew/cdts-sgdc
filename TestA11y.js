@@ -34,12 +34,14 @@ module.exports = async function runAccessibilityTest(url) {
     const axeOptions = {runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] }};
 
     //---[ Run axe in browser and get results/error
-    const results = await browser.executeAsync((options, done) => {
+    /*const results = await browser.execute(async (options, done) => {
         axe.run(options, (err, runResults) => {
             if (err) throw err; //done(err);
             done(runResults);
         });
-    }, axeOptions);
+    }, axeOptions);*/
+    //--[ Updated to be compatible with wdio/local-runner v10
+    const results = await browser.execute((options) => axe.run(options), axeOptions);
 
     //---[ Fail test if violations were detected
     if (results.violations && results.violations.length > 0) {

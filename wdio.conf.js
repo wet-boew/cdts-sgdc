@@ -98,6 +98,10 @@ exports.config = {
     // ===================
     // Define all options that are relevant for the WebdriverIO instance here
     //
+    // Update of wdio/local-runner from 9.32.0 to 10.2.0 causing tests to fail
+    // Retain WebdriverIO v9 behavior where $() returns the first matching element instead of throwing a StrictSelectorError.
+    // Introduced in v10 to catch ambiguous selectors and hidden duplicate elements; remove once legacy selectors are tightened.
+    strictSelectors: false,
     // Level of logging verbosity: trace | debug | info | warn | error | silent
     logLevel: 'warn',
     //
