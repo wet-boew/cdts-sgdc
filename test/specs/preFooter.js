@@ -335,14 +335,14 @@ async function noPageDetails(theme, lang) {
 
 async function showShareClassDefault(theme, lang) {
     await preFooterPage.open(theme, lang);
-    await expect(preFooterPage.shareDiv).not.toHaveElementClass(expect.stringContaining('col-sm-push-8'));
-    await expect(preFooterPage.shareDiv).not.toHaveElementClass(expect.stringContaining('col-md-push-9'));
+    await expect(preFooterPage.shareDiv).not.toHaveAttribute('class', expect.stringContaining('col-sm-push-8'));
+    await expect(preFooterPage.shareDiv).not.toHaveAttribute('class', expect.stringContaining('col-md-push-9'));
 }
 
 async function showShareClassModified(theme, lang) {
     await preFooterPage.open(theme, lang, 'feedbackFalse');
-    await expect(preFooterPage.shareDiv).toHaveElementClass(expect.stringContaining('col-sm-push-8'));
-    await expect(preFooterPage.shareDiv).toHaveElementClass(expect.stringContaining('col-md-push-9'));
+    await expect(preFooterPage.shareDiv).toHaveAttribute('class', expect.stringContaining('col-sm-push-8'));
+    await expect(preFooterPage.shareDiv).toHaveAttribute('class', expect.stringContaining('col-md-push-9'));
 }
 
 async function showShareTrue(theme, lang) {
