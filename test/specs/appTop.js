@@ -687,7 +687,7 @@ async function langLinksExist(theme){
     }
     else {
         await expect(appTopPage.langLinkTextIntranet).toHaveText(expect.stringContaining('Français'));
-        await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('lang-no-search'));
+        await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('lang-no-search'));
         const langLink = await appTopPage.langLinkTextIntranet;
         await langLink.click();
     }
@@ -755,12 +755,12 @@ async function skipSecLinkDoesNotExist(theme, lang, page){
 
 async function validSectionClass(theme, lang){
     await appTopPage.open(theme, lang);
-    await expect(appTopPage.sectionClass).toHaveElementClass(expect.stringContaining('col-sm-7'));
+    await expect(appTopPage.sectionClass).toHaveAttribute('class', expect.stringContaining('col-sm-7'));
 }
 
 async function validSectionClassBtnDoesNotExist(theme, lang){
     await appTopPage.open(theme, lang, 'externalLinkMenu');
-    await expect(appTopPage.sectionClass).not.toHaveElementClass(expect.stringContaining('col-sm-7'));
+    await expect(appTopPage.sectionClass).not.toHaveAttribute('class', expect.stringContaining('col-sm-7'));
 }
 
 async function testAppName(theme, lang){
@@ -836,12 +836,12 @@ async function customSearchDefaultValues_FR(theme, lang){
 
 async function sectionClass(theme, lang) {
     await appTopPage.open(theme, lang);
-    await expect(topPage.sectionClass).toHaveElementClass(expect.stringContaining('col-lg-2 col-md-3 col-sm-9 col-xs-8'));
+    await expect(topPage.sectionClass).toHaveAttribute('class', expect.stringContaining('col-lg-2 col-md-3 col-sm-9 col-xs-8'));
 }
 
 async function sectionClassNoTitle(theme, lang) {
     await appTopPage.open(theme, lang, 'customizedTitle');
-    await expect(topPage.sectionClass).toHaveElementClass(expect.stringContaining('col-lg-6 col-md-6 col-sm-9 col-xs-8'));
+    await expect(topPage.sectionClass).toHaveAttribute('class', expect.stringContaining('col-lg-6 col-md-6 col-sm-9 col-xs-8'));
 }
 
 async function titleNotCustomized(theme, lang){
@@ -854,12 +854,12 @@ async function titleNotCustomized(theme, lang){
 
 async function gcToolsSectionClass(theme, lang) {
     await appTopPage.open(theme, lang, 'externalLinkMenu');
-    await expect(topPage.gcToolsSection).toHaveElementClass(expect.stringContaining('col-lg-6 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.gcToolsSection).toHaveAttribute('class', expect.stringContaining('col-lg-6 col-md-1 hidden-sm hidden-xs text-right'));
 }
 
 async function gcToolsSectionClassSearchFalse(theme, lang) {
     await appTopPage.open(theme, lang, 'customizedTitle');
-    await expect(topPage.gcToolsSection).toHaveElementClass(expect.stringContaining('col-lg-2 col-md-offset-3 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.gcToolsSection).toHaveAttribute('class', expect.stringContaining('col-lg-2 col-md-offset-3 col-md-1 hidden-sm hidden-xs text-right'));
 }
 
 async function wbGCTools(theme, lang) {
@@ -869,34 +869,34 @@ async function wbGCTools(theme, lang) {
 
 async function langWithSearchClass(theme, lang) {
     await appTopPage.open(theme, lang, 'langWithSearch');
-    await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('lang-with-search'));
+    await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('lang-with-search'));
 }
 
 async function langSearchClass(theme, lang) {
     await appTopPage.open(theme, lang, 'externalLinkMenu');
-    await expect(topPage.wbLang).not.toHaveElementClass(expect.stringContaining('lang-with-search'));
-    await expect(topPage.wbLang).not.toHaveElementClass(expect.stringContaining('mrgn-bttm-md'));
+    await expect(topPage.wbLang).not.toHaveAttribute('class', expect.stringContaining('lang-with-search'));
+    await expect(topPage.wbLang).not.toHaveAttribute('class', expect.stringContaining('mrgn-bttm-md'));
 }
 
 async function langSearchTitleClass(theme, lang) {
     await appTopPage.open(theme, lang, 'signOut');
-    await expect(topPage.wbLang).toHaveElementClass(expect.stringContaining('mrgn-bttm-md col-md-offset-1 col-lg-offset-2 col-md-1 hidden-sm hidden-xs text-right'));
+    await expect(topPage.wbLang).toHaveAttribute('class', expect.stringContaining('mrgn-bttm-md col-md-offset-1 col-lg-offset-2 col-md-1 hidden-sm hidden-xs text-right'));
 }
 
 async function gcAppBannerClass(theme, lang) {
     await appTopPage.open(theme, lang);
-    await expect(appTopPage.gcAppBannerClass).toHaveElementClass(expect.stringContaining('gc-intra-br'));
+    await expect(appTopPage.gcAppBannerClass).toHaveAttribute('class', expect.stringContaining('gc-intra-br'));
 }
 
 async function gcAppBannerSubthemeClass(theme, lang) {
     await appTopPage.open(theme, lang, 'esdcPreConfigured');
-    await expect(appTopPage.gcAppBannerClass).toHaveElementClass(expect.stringContaining('gc-app-br'));
-    await expect(appTopPage.gcAppBannerSTTL).toHaveElementClass(expect.stringContaining('col-md-10'));
+    await expect(appTopPage.gcAppBannerClass).toHaveAttribute('class', expect.stringContaining('gc-app-br'));
+    await expect(appTopPage.gcAppBannerSTTL).toHaveAttribute('class', expect.stringContaining('col-md-10'));
 }
 
 async function gcAppBannerSTTLClass(theme, lang) {
     await basicPage.open(theme, lang, 'app');
-    await expect(appTopPage.gcAppBannerSTTL).toHaveElementClass(expect.stringContaining('col-md-12'));
+    await expect(appTopPage.gcAppBannerSTTL).toHaveAttribute('class', expect.stringContaining('col-md-12'));
 }
 
 async function testAppNameIntranet(theme, lang){
