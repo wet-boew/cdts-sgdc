@@ -28,8 +28,8 @@
     "axios": "^1.22.0",
     "ejs": "^4.0.1",
     "ejs-lint": "^2.0.1",
-    "eslint": "^10.16.0",
-    "global-agent": "^4.1.8",
+    "eslint": "^10.17.0",
+    "global-agent": "^4.1.11",
     "globals": "^17.15.0",
     "grunt": "^1.6.3",
     "grunt-cli": "^1.5.0",
@@ -41,7 +41,7 @@
     "grunt-contrib-uglify": "^5.2.2",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-eslint": "^27.0.0",
-    "html-validate": "^11.28.0",
+    "html-validate": "^11.29.0",
     "https-proxy-agent": "^9.1.0",
     "isbinaryfile": "^6.0.0"
   }
